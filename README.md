@@ -1,59 +1,85 @@
-# CountryAppAngularSec9
+# Country App (Angular 21)
 
-This project was generated using [Angular CLI](https://github.com/angular/angular-cli) version 21.2.3.
+Aplicación SPA para consultar países usando la API pública [restcountries.com v3.1](https://restcountries.com/).
+Permite buscar por capital, por nombre y ver la ficha de un país (bandera, población, superficie, región, subregión).
 
-## Development server
+## Stack
 
-To start a local development server, run:
+- **Angular 21** — componentes *standalone*, signals, control flow nativo (`@if` / `@for`), `rxResource`
+- **RxJS 7.8** — observables para las peticiones HTTP
+- **Tailwind CSS 4 + daisyUI 5** — tema `sunset` (por defecto)
+- **Vitest** (runner `@angular/build:unit-test`) + jsdom
+- **TypeScript 5.9** en modo estricto
 
-```bash
-ng serve
-```
-
-Once the server is running, open your browser and navigate to `http://localhost:4200/`. The application will automatically reload whenever you modify any of the source files.
-
-## Code scaffolding
-
-Angular CLI includes powerful code scaffolding tools. To generate a new component, run:
+## Puesta en marcha
 
 ```bash
-ng generate component component-name
+npm install
+npm start          # http://localhost:4200
 ```
 
-For a complete list of available schematics (such as `components`, `directives`, or `pipes`), run:
+Otros comandos:
 
 ```bash
-ng generate --help
+npm run build      # build de producción (dist/)
+npm run watch      # build en modo desarrollo, watch
+npm test           # pruebas unitarias (Vitest)
+ng test --include="src/app/country/**/*.spec.ts"   # solo los specs que coincidan
+npx prettier --write src/
 ```
 
-## Building
-
-To build the project run:
+Generar scaffolding:
 
 ```bash
-ng build
+ng generate component mi-componente
 ```
 
-This will compile your project and store the build artifacts in the `dist/` directory. By default, the production build optimizes your application for performance and speed.
+## Rutas
 
-## Running unit tests
+| Ruta             | Descripción                                        |
+|------------------|----------------------------------------------------|
+| `/`              | Home con enlace al formulario de países           |
+| `/country`       | Layout con el menú de búsqueda                     |
+| `/country/by-capital` | Búsqueda por capital                         |
+| `/country/by-country`  | Búsqueda por nombre                          |
+| `/country/by-region`   | Búsqueda por región (pendiente de implementar) |
+| `/country/by/:code`    | Ficha de un país (código alpha-2, ej. `es`)   |
 
-To execute unit tests with the [Vitest](https://vitest.dev/) test runner, use the following command:
+Rutas desconocidas redirigen a `/country/by-capital`.
 
-```bash
-ng test
+## Estructura
+
+```
+src/app/
+├── app.ts / app.routes.ts / app.config.ts   # shell raíz, rutas y providers
+├── country/                                  # feature cargada de forma lazy
+│   ├── country.routes.ts
+│   ├── layouts/CountryLayout/                # menú superior + <router-outlet>
+│   ├── pages/                                # by-capital, by-country, by-region, country/:code
+│   ├── components/                           # top-menu, country-search-input, country-list
+│   ├── services/country.service.ts           # llamadas HTTP a restcountries
+│   ├── mappers/country.mapper.ts             # RESTCountry -> Country
+│   └── interfaces/                           # country.interface.ts (dominio) + rest-countries.interfaces.ts (API)
+└── shared/
+    ├── pages/home-page/
+    └── components/footer/, not-found/
 ```
 
-## Running end-to-end tests
+## Arquitectura
 
-For end-to-end (e2e) testing, run:
+- **Dominio vs API**: `RESTCountry` replica el payload de restcountries; `Country` es el modelo de dominio.
+  Toda conversión pasa por `CountryMapper` (métodos estáticos), nunca dentro de los templates.
+- **Estado asíncrono**: cada página usa `rxResource` (API Angular 21: `params` + `stream`) para consumir el
+  servicio y exponer `value()`, `error()` e `isLoading()`.
+- **Componentes presentacionales**: `CountryList` y `CountrySearchInput` reciben datos con `input()` y
+  emiten con `output()`; no contienen lógica de negocio.
+- **Errores**: el servicio captura los errores HTTP y los relanza como `Error`; las páginas muestran el
+  componente `NotFound`, que permite volver atrás con `Location.back()`.
+- **Demo**: el servicio aplica un `delay(2000)` artificial en algunas búsquedas para poder ver los estados
+  de carga.
 
-```bash
-ng e2e
-```
+## Notas
 
-Angular CLI does not come with an end-to-end testing framework by default. You can choose one that suits your needs.
-
-## Additional Resources
-
-For more information on using the Angular CLI, including detailed command references, visit the [Angular CLI Overview and Command Reference](https://angular.dev/tools/cli) page.
+- El feature `country` se carga de forma diferida (`loadChildren`).
+- `src/styles.css` concentra todo el estilo (Tailwind + daisyUI); no hay CSS por componente.
+- Los patrones de estilo y convenciones del proyecto están en `AGENTS.md`.
