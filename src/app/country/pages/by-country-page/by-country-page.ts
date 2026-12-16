@@ -1,4 +1,4 @@
-import { Component, inject, signal } from '@angular/core';
+import { Component, inject, signal, ChangeDetectionStrategy } from '@angular/core';
 import { rxResource } from '@angular/core/rxjs-interop';
 import { of } from 'rxjs';
 import { CountryService } from '../../services/country.service';
@@ -6,14 +6,13 @@ import { Country } from '../../interfaces/country.interface';
 import { CountrySearchInput } from '../../components/country-search-input/country-search-input';
 import { CountryList } from '../../components/country-list/country-list';
 
-
 @Component({
   selector: 'app-by-country-page',
   imports: [CountrySearchInput, CountryList],
+  changeDetection: ChangeDetectionStrategy.OnPush,
   templateUrl: './by-country-page.html',
 })
 export class ByCountryPage {
-
   countryService = inject(CountryService);
   query = signal('');
 
@@ -32,8 +31,6 @@ export class ByCountryPage {
       return this.countryService.searchByCountry(params.query);
     },
   });
-
-
 
   // onSearch(value: string): void {
   //   console.log('Search button clicked', value);

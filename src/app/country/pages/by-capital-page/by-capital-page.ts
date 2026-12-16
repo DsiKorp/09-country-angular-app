@@ -1,20 +1,19 @@
-import { Component, inject, signal } from '@angular/core';
+import { Component, inject, signal, ChangeDetectionStrategy } from '@angular/core';
 import { rxResource } from '@angular/core/rxjs-interop';
 import { of } from 'rxjs';
 
 import { CountrySearchInput } from '../../components/country-search-input/country-search-input';
-import { CountryList } from "../../components/country-list/country-list";
+import { CountryList } from '../../components/country-list/country-list';
 import { CountryService } from '../../services/country.service';
 import { Country } from '../../interfaces/country.interface';
 
 @Component({
   selector: 'app-by-capital-page',
   imports: [CountrySearchInput, CountryList],
+  changeDetection: ChangeDetectionStrategy.OnPush,
   templateUrl: './by-capital-page.html',
-  //changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class ByCapitalPage {
-
   countryService = inject(CountryService);
   query = signal('');
 
@@ -34,11 +33,9 @@ export class ByCapitalPage {
     },
   });
 
-
   // isLoading = signal(false);
   // isError = signal<string | null>(null);
   // countries = signal<Country[]>([]);
-
 
   // onSearch(query: string) {
   //   if (this.isLoading()) return; // Evitar múltiples búsquedas simultáneas

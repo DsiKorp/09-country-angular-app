@@ -1,18 +1,18 @@
-import { Component, inject } from '@angular/core';
+import { Component, inject, ChangeDetectionStrategy } from '@angular/core';
 import { rxResource } from '@angular/core/rxjs-interop';
 import { ActivatedRoute } from '@angular/router';
 import { of } from 'rxjs';
 import { CountryService } from '../../services/country.service';
-import { NotFound } from "../../../shared/components/not-found/not-found";
-import { CountryInformationComponent } from "./country-information/country-information.component";
+import { NotFound } from '../../../shared/components/not-found/not-found';
+import { CountryInformationComponent } from './country-information/country-information.component';
 
 @Component({
   selector: 'country-page',
   imports: [NotFound, CountryInformationComponent],
+  changeDetection: ChangeDetectionStrategy.OnPush,
   templateUrl: './country-page.html',
 })
 export class CountryPage {
-
   countryService = inject(CountryService);
 
   // ActivatedRoute tiene la información de la ruta activa, es decir,
@@ -27,5 +27,4 @@ export class CountryPage {
     // return implicito de un observable, no es necesario usar return ni llaves.
     stream: ({ params }) => this.countryService.searchCountryByAlphaCode(params.code),
   });
-
 }

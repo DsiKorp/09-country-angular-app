@@ -4,7 +4,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## Project
 
-Angular 21 (standalone, no NgModules) country browser app. Consumes the public **restcountries.com v3.1** API.
+Angular 22 (standalone, no NgModules) country browser app. Consumes the public **restcountries.com v3.1** API.
 See `AGENTS.md` for the coding standards that apply here (TypeScript, Angular, accessibility, state).
 
 ## Commands
@@ -41,7 +41,7 @@ src/app/
 Key conventions of this codebase:
 
 - **Data flow**: pages → `CountryService` (HTTP + RxJS) → `rxResource` in the page → presentational child components.
-  `rxResource` uses the Angular 21 API (`params` + `stream`), not the old `request`/`loader`.
+  `rxResource` uses the Angular 22 API (`params` + `stream`), not the old `request`/`loader`.
 - **Two-layer typing**: `RESTCountry` mirrors the API payload exactly; `Country` is the domain model.
   Conversion lives only in `CountryMapper` (static methods) — never map inline in services or templates.
 - **Error handling**: the service catches HTTP errors and rethrows `new Error(<span>message</span>)`; pages surface it to the `NotFound` component (which uses `Location.back()`).

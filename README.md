@@ -1,15 +1,15 @@
-# Country App (Angular 21)
+# Country App (Angular 22)
 
 Aplicación SPA para consultar países usando la API pública [restcountries.com v3.1](https://restcountries.com/).
 Permite buscar por capital, por nombre y ver la ficha de un país (bandera, población, superficie, región, subregión).
 
 ## Stack
 
-- **Angular 21** — componentes *standalone*, signals, control flow nativo (`@if` / `@for`), `rxResource`
+- **Angular 22** — componentes *standalone*, signals, control flow nativo (`@if` / `@for`), `rxResource`
 - **RxJS 7.8** — observables para las peticiones HTTP
 - **Tailwind CSS 4 + daisyUI 5** — tema `sunset` (por defecto)
 - **Vitest** (runner `@angular/build:unit-test`) + jsdom
-- **TypeScript 5.9** en modo estricto
+- **TypeScript 6.0** en modo estricto
 
 ## Puesta en marcha
 
@@ -69,7 +69,7 @@ src/app/
 
 - **Dominio vs API**: `RESTCountry` replica el payload de restcountries; `Country` es el modelo de dominio.
   Toda conversión pasa por `CountryMapper` (métodos estáticos), nunca dentro de los templates.
-- **Estado asíncrono**: cada página usa `rxResource` (API Angular 21: `params` + `stream`) para consumir el
+- **Estado asíncrono**: cada página usa `rxResource` (API Angular 22: `params` + `stream`) para consumir el
   servicio y exponer `value()`, `error()` e `isLoading()`.
 - **Componentes presentacionales**: `CountryList` y `CountrySearchInput` reciben datos con `input()` y
   emiten con `output()`; no contienen lógica de negocio.
