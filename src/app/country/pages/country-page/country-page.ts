@@ -1,4 +1,4 @@
-import { Component, inject, ChangeDetectionStrategy } from '@angular/core';
+import { Component, inject } from '@angular/core';
 import { rxResource } from '@angular/core/rxjs-interop';
 import { ActivatedRoute } from '@angular/router';
 import { of } from 'rxjs';
@@ -9,7 +9,7 @@ import { CountryInformationComponent } from './country-information/country-infor
 @Component({
   selector: 'country-page',
   imports: [NotFound, CountryInformationComponent],
-  changeDetection: ChangeDetectionStrategy.OnPush,
+  // changeDetection: ChangeDetectionStrategy.OnPush,
   templateUrl: './country-page.html',
 })
 export class CountryPage {

@@ -1,4 +1,4 @@
-import { Component, inject, signal, ChangeDetectionStrategy } from '@angular/core';
+import { Component, inject, signal } from '@angular/core';
 import { rxResource } from '@angular/core/rxjs-interop';
 import { of } from 'rxjs';
 
@@ -10,7 +10,7 @@ import { Country } from '../../interfaces/country.interface';
 @Component({
   selector: 'app-by-capital-page',
   imports: [CountrySearchInput, CountryList],
-  changeDetection: ChangeDetectionStrategy.OnPush,
+  // changeDetection: ChangeDetectionStrategy.OnPush,
   templateUrl: './by-capital-page.html',
 })
 export class ByCapitalPage {
